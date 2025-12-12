@@ -44,14 +44,18 @@
             <th>Bloodgroup</th>
         
         </tr>
+        {% for i in val %}
         <tr>
-            <td>rahna</td>
-            <td>10</td>
-            <td>calicut</td>
-            <td>A positive</td>
-            <td><button>delete</button></td>
+            <td>{{ i.Name }}</td>
+            <td>{{ i.Age }}</td>
+            <td>{{ i.Place }}</td>
+            <td>{{ i.Bloodgroup }}</td>
+            <td>
+                <a href="{% url 'deleteuser' i.LOGIN.id %}">Delete</a>
+            </td>
             
         </tr>
+        {% endfor %}
     </table>
 
     

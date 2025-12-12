@@ -35,17 +35,20 @@
      <h2>FEEDBACK LIST</h2>
     <table>
         <tr>
-            <th>Feedback</th>
+            <th>feedback</th>
             <th>Username</th>
             <th>Date</th>
-        
-        
         </tr>
+        {% for i in feedback %}
         <tr>
-            <td>all good</td>
-            <td>ameesha</td>
-            <td>10-3-2025</td>
+        
+        
+        
+            <td>{{i.Feedback}}</td>
+            <td>{{i.USER.Name}}</td>
+            <td>{{i.Date}}</td>
         </tr>
+        {% endfor %}
     </table>
 
 </body>

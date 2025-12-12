@@ -43,12 +43,19 @@
             <th>Complaint</th>
             <th>Username</th>
             <th>Date</th>
-            
+            {% for i in complaint %}
              <tr>
-            <td>facing lagging issue</td>
-            <td>rahna</td>
-            <td>10-2-2025</td>
-            <td><button>Replay</button></td>
+            <td>{{i.Complaint}}</td>
+            <td>{{i.USER.Name}}</td>
+            <td>{{i.Date}}</td>
+            <td>
+                <form method="post" action="compreply/{{i.id}}">
+                    {% csrf_token %}
+                    <input type="text" name="replay">
+                    <input type="submit" value="replay">
+                </form>
+            </td>
+            {% endfor %}
             
         </tr>
 </body>
